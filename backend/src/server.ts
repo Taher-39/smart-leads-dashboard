@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import connectDB from './config/database';
 import leadRoutes from './routes/lead.routes';
 import authRoutes from './routes/auth.routes';
+import { errorHandler, notFound } from './middlewares/error.middleware';
 
 dotenv.config();
 
@@ -42,3 +43,7 @@ app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV}`);
 });
+
+// Error handling (must be after all routes)
+app.use(notFound);
+app.use(errorHandler);
