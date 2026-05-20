@@ -1,4 +1,5 @@
 import { Document, Types } from 'mongoose';
+import { Request } from 'express';
 
 export interface IUser extends Document {
   _id: Types.ObjectId;
