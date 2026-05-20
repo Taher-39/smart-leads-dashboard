@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './config/database';
+import leadRoutes from './routes/lead.routes';
 import authRoutes from './routes/auth.routes';
 
 dotenv.config();
@@ -19,6 +20,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/api/auth', authRoutes);
+
+// After auth routes
+app.use('/api/leads', leadRoutes);
 
 // Health check route
 app.get('/health', (req, res) => {
